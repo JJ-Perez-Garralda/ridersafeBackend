@@ -10,23 +10,23 @@ export class Moto {
     matricula: string;
 
     @Column({ length: 1024, nullable: true })
-    foto: string;
+    foto?: string;
 
     @Column({ type: 'int', nullable: true })
-    kilometros: number;
+    kilometros?: number;
 
     @Column({ type: 'int', nullable: true })
-    kmSiguienteMantenimiento: number;
+    kmSiguienteMantenimiento?: number;
 
     @Column({ type: 'int', nullable: true })
-    kmAceite: number;
+    kmAceite?: number;
 
     @Column({ type: 'int', nullable: true })
-    kmFiltros: number;
+    kmFiltros?: number;
 
     @Column({ type: 'int', nullable: true })
-    kmCadena: number;
+    kmCadena?: number;
 
     @Column({ type: 'int', nullable: true })
-    anio: number;
+    anio?: number;
 }

@@ -19,5 +19,5 @@ export class Seguro {
     prefijo: string; // Ejemplo: '34', '400'
 
     @Column({ type: 'int', nullable: true })
-    precio: number;
+    precio?: number;
 }

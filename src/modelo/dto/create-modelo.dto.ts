@@ -1,1 +1,9 @@
-export class CreateModeloDto {}
+import { IsNumber, IsString } from "class-validator";
+
+export class CreateModeloDto {
+    @IsNumber({}, { message: 'El idMarca debe ser un número' })
+    readonly idMarca: number;
+
+    @IsString({ message: 'El nombre del modelo debe ser una cadena de texto' })
+    readonly nombre: string;
+}

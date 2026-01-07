@@ -23,7 +23,7 @@ export class User {
     pass: string;
 
     @Column({ length: 1024, nullable: true })
-    fotoPerfil: string;
+    fotoPerfil?: string;
 
     @Column({ type: 'int', default: 0 })
     kmRecorridos: number;
