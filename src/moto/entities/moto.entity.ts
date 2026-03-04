@@ -30,3 +30,4 @@ export class Moto {
     @Column({ type: 'int', nullable: true })
     anio?: number;
 }
+
