@@ -1,7 +1,8 @@
-import { Column, Entity, PrimaryGeneratedColumn, Unique } from "typeorm";
+import { Column, Entity, PrimaryGeneratedColumn, Unique, ManyToOne, JoinColumn } from "typeorm";
+import { Marca } from "../../marca/entities/marca.entity";
 
 @Entity('modelo')
-@Unique(['nombre'])
+@Unique(['idMarca', 'nombre'])
 export class Modelo {
     @PrimaryGeneratedColumn()
     idModelo: number;
@@ -11,4 +12,11 @@ export class Modelo {
 
     @Column({ length: 80 })
     nombre: string;
+
+    @Column({ type: 'int', nullable: true })
+    anio: number;
+
+    @ManyToOne(() => Marca, marca => marca.modelos, { onDelete: 'CASCADE' })
+    @JoinColumn({ name: 'idMarca' })
+    marca: Marca;
 }

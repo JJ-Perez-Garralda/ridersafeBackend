@@ -1,9 +1,16 @@
 import { Injectable } from '@nestjs/common';
 import { CreateMotoDto } from './dto/create-moto.dto';
 import { UpdateMotoDto } from './dto/update-moto.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Moto } from './entities/moto.entity';
+import { Repository } from 'typeorm';
 
 @Injectable()
 export class MotoService {
+  constructor(
+    @InjectRepository(Moto)
+    private readonly motoRepository: Repository<Moto>,
+  ) {}
   create(createMotoDto: CreateMotoDto) {
     return 'This action adds a new moto';
   }

@@ -1,26 +1,45 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateModeloDto } from './dto/create-modelo.dto';
 import { UpdateModeloDto } from './dto/update-modelo.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Modelo } from './entities/modelo.entity';
+import { Repository } from 'typeorm';
 
 @Injectable()
 export class ModeloService {
-  create(createModeloDto: CreateModeloDto) {
-    return 'This action adds a new modelo';
+  constructor(
+    @InjectRepository(Modelo)
+    private readonly modeloRepository: Repository<Modelo>,
+  ) { }
+
+  async create(createModeloDto: CreateModeloDto) {
+    const nuevoModelo = this.modeloRepository.create(createModeloDto);
+    return await this.modeloRepository.save(nuevoModelo);
   }
 
-  findAll() {
-    return `This action returns all modelo`;
+  async findAll() {
+    return await this.modeloRepository.find({ relations: ['marca'] });
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} modelo`;
+  async findOne(id: number) {
+    const modelo = await this.modeloRepository.findOne({
+      where: { idModelo: id },
+      relations: ['marca']
+    });
+    if (!modelo) {
+      throw new NotFoundException(`Modelo #${id} no encontrado`);
+    }
+    return modelo;
   }
 
-  update(id: number, updateModeloDto: UpdateModeloDto) {
-    return `This action updates a #${id} modelo`;
+  async update(id: number, updateModeloDto: UpdateModeloDto) {
+    const modelo = await this.findOne(id);
+    this.modeloRepository.merge(modelo, updateModeloDto);
+    return await this.modeloRepository.save(modelo);
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} modelo`;
+  async remove(id: number) {
+    const modelo = await this.findOne(id);
+    return await this.modeloRepository.remove(modelo);
   }
 }

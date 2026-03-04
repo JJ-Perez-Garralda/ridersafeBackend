@@ -1,9 +1,16 @@
 import { Injectable } from '@nestjs/common';
 import { CreateMantenimientoDto } from './dto/create-mantenimiento.dto';
 import { UpdateMantenimientoDto } from './dto/update-mantenimiento.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Mantenimiento } from './entities/mantenimiento.entity';
+import { Repository } from 'typeorm';
 
 @Injectable()
 export class MantenimientoService {
+  constructor(
+    @InjectRepository(Mantenimiento)
+    private readonly mantenimientoRepository: Repository<Mantenimiento>,
+  ) {}
   create(createMantenimientoDto: CreateMantenimientoDto) {
     return 'This action adds a new mantenimiento';
   }
