@@ -1,3 +1,10 @@
+// Asegurar que `globalThis.crypto` esté disponible en Node 18
+// Algunas dependencias (p. ej. TypeORM/Nest internals) esperan la Web Crypto API.
+if (typeof (globalThis as any).crypto === 'undefined') {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires, @typescript-eslint/no-unsafe-assignment
+  (globalThis as any).crypto = require('crypto');
+}
+
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 
