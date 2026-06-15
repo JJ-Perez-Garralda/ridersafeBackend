@@ -16,4 +16,7 @@ export class CreateSeguroDto {
     @IsOptional()
     @IsString({ message: 'El precio debe ser una cadena de texto' })
     readonly precio: string;
+
+    @IsOptional()
+    readonly fechaVencimiento?: string;
 }

@@ -4,10 +4,10 @@ import { Marca } from "../../marca/entities/marca.entity";
 @Entity('modelo')
 @Unique(['idMarca', 'nombre'])
 export class Modelo {
-    @PrimaryGeneratedColumn()
+    @PrimaryGeneratedColumn({ name: 'idmodelo' })
     idModelo: number;
 
-    @Column({ type: 'int' })
+    @Column({ name: 'idmarca', type: 'int' })
     idMarca: number;
 
     @Column({ length: 80 })
@@ -17,6 +17,6 @@ export class Modelo {
     anio: number;
 
     @ManyToOne(() => Marca, marca => marca.modelos, { onDelete: 'CASCADE' })
-    @JoinColumn({ name: 'idMarca' })
+    @JoinColumn({ name: 'idmarca' })
     marca: Marca;
 }

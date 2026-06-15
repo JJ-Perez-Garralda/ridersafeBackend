@@ -3,21 +3,24 @@ import { Column, Entity, PrimaryGeneratedColumn, Unique } from "typeorm";
 @Entity('seguro')
 @Unique(['NumPoliza'])
 export class Seguro {
-    @PrimaryGeneratedColumn()
+    @PrimaryGeneratedColumn({ name: 'idseguro' })
     idSeguro: number;
 
-    @Column({ length: 100 })
+    @Column({ name: 'empresa', length: 100 })
     Empresa: string;
 
-    @Column({ length: 100 })
+    @Column({ name: 'numpoliza', length: 100 })
     NumPoliza: string;
 
-    @Column({ length: 9, nullable: true })
+    @Column({ name: 'tlfcontacto', length: 9, nullable: true })
     tlfContacto: string;
 
-    @Column({ length: 3, nullable: true, default: '34' })
-    prefijo: string; // Ejemplo: '34', '400'
+    @Column({ name: 'prefijo', length: 3, nullable: true, default: '34' })
+    prefijo: string;
 
-    @Column({ type: 'int', nullable: true })
+    @Column({ name: 'precio', type: 'int', nullable: true })
     precio?: number;
+
+    @Column({ name: 'fechavencimiento', type: 'date', nullable: true })
+    fechaVencimiento?: Date;
 }

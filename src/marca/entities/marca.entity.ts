@@ -4,7 +4,7 @@ import { Modelo } from "../../modelo/entities/modelo.entity";
 @Entity('marca')
 @Unique(['nombre'])
 export class Marca {
-    @PrimaryGeneratedColumn()
+    @PrimaryGeneratedColumn({ name: 'idmarca' })
     idMarca: number;
 
     @Column({ length: 80 })

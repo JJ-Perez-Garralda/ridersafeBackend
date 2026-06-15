@@ -9,6 +9,14 @@ import { ModeloModule } from './modelo/modelo.module';
 import { MarcaModule } from './marca/marca.module';
 import { SeguroModule } from './seguro/seguro.module';
 import { MantenimientoModule } from './mantenimiento/mantenimiento.module';
+import { PublicacionModule } from './publicacion/publicacion.module';
+import { AwsModule } from './aws/aws.module';
+import { RutaModule } from './ruta/ruta.module';
+import { AmistadModule } from './amistad/amistad.module';
+import { ComentarioModule } from './comentario/comentario.module';
+import { MegustaModule } from './megusta/megusta.module';
+import { NotificacionModule } from './notificacion/notificacion.module';
+import { RutaSolidariaModule } from './ruta-solidaria/ruta-solidaria.module';
 
 @Module({
   imports: [
@@ -29,6 +37,7 @@ import { MantenimientoModule } from './mantenimiento/mantenimiento.module';
           rejectUnauthorized: false,
         },
         autoLoadEntities: true,
+        entities: [__dirname + '/**/*.entity{.ts,.js}'],
         synchronize: false, // NOTA: Útil en desarrollo, en producción debería ser false
       }),
     }),
@@ -38,6 +47,14 @@ import { MantenimientoModule } from './mantenimiento/mantenimiento.module';
     MarcaModule,
     SeguroModule,
     MantenimientoModule,
+    PublicacionModule,
+    AwsModule,
+    RutaModule,
+    AmistadModule,
+    ComentarioModule,
+    MegustaModule,
+    NotificacionModule,
+    RutaSolidariaModule,
   ],
   controllers: [AppController],
   providers: [AppService],

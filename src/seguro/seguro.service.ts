@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateSeguroDto } from './dto/create-seguro.dto';
 import { UpdateSeguroDto } from './dto/update-seguro.dto';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -10,17 +10,29 @@ export class SeguroService {
   constructor(
     @InjectRepository(Seguro)
     private readonly seguroRepository: Repository<Seguro>,
-  ) {}
-  create(createSeguroDto: CreateSeguroDto) {
-    return 'This action adds a new seguro';
+  ) { }
+  async create(createSeguroDto: CreateSeguroDto): Promise<Seguro> {
+    const nuevoSeguro = this.seguroRepository.create({
+      Empresa: createSeguroDto.compania,
+      NumPoliza: createSeguroDto.numPoliza,
+      tlfContacto: createSeguroDto.tlfContacto,
+      prefijo: createSeguroDto.prefijo,
+      precio: createSeguroDto.precio ? Number(createSeguroDto.precio) : undefined,
+      fechaVencimiento: createSeguroDto.fechaVencimiento ? new Date(createSeguroDto.fechaVencimiento) : undefined,
+    });
+    return await this.seguroRepository.save(nuevoSeguro);
   }
 
-  findAll() {
-    return `This action returns all seguro`;
+  async findAll(): Promise<Seguro[]> {
+    return await this.seguroRepository.find();
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} seguro`;
+  async findOne(id: number): Promise<Seguro> {
+    const seguro = await this.seguroRepository.findOne({ where: { idSeguro: id } });
+    if (!seguro) {
+      throw new NotFoundException(`Seguro con id ${id} no encontrado`);
+    }
+    return seguro;
   }
 
   update(id: number, updateSeguroDto: UpdateSeguroDto) {

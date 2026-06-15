@@ -3,7 +3,7 @@ import { Column, Entity, PrimaryGeneratedColumn, Unique } from "typeorm";
 @Entity('usuario')
 @Unique(['email'])
 export class User {
-    @PrimaryGeneratedColumn()
+    @PrimaryGeneratedColumn({ name: 'idusuario' })
     idUsuario: number;
 
     @Column({ length: 100 })
@@ -15,16 +15,16 @@ export class User {
     @Column({ length: 60, nullable: true })
     apellidos: string;
 
-    @Column({ length: 30 })
+    @Column({ name: 'nombreusuario', length: 30 })
     nombreUsuario: string;
 
     // select: false evita que la contraseña se envíe en los GET por defecto
-    @Column({ type: 'char', length: 32, select: false })
+    @Column({ type: 'varchar', length: 255, select: false })
     pass: string;
 
-    @Column({ length: 1024, nullable: true })
+    @Column({ name: 'fotoperfil', length: 1024, nullable: true })
     fotoPerfil?: string;
 
-    @Column({ type: 'int', default: 0 })
+    @Column({ name: 'kmrecorridos', type: 'int', default: 0 })
     kmRecorridos: number;
 }

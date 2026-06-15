@@ -1,14 +1,34 @@
 import { IsNotEmpty, IsNumber, IsOptional, IsString, IsUrl, MaxLength, Min, MinLength } from "class-validator";
 
 export class CreateMotoDto {
+    @IsNotEmpty()
+    @IsNumber()
+    readonly idusuario: number;
+
+    @IsNotEmpty()
+    @IsNumber()
+    readonly idmodelo: number;
+
+    @IsOptional()
+    @IsNumber()
+    readonly idseguro?: number;
+
+    @IsOptional()
     @IsString()
-    @IsNotEmpty({ message: 'La matricula es obligatoria' })
     @MaxLength(7, { message: 'Una matricula esta compuesta por 7 caracteres' })
     @MinLength(7, { message: 'Una matricula esta compuesta por 7 caracteres' })
-    readonly matricula: string;
+    readonly matricula?: string;
 
-    @IsUrl({}, { message: 'Debe ser una URL válida' })
     @IsOptional()
+    @IsString()
+    readonly nombre?: string;
+
+    @IsOptional()
+    @IsString()
+    readonly descripcion?: string;
+
+    @IsOptional()
+    @IsUrl({}, { message: 'Debe ser una URL válida' })
     readonly foto?: string;
 
     @IsOptional()
@@ -35,9 +55,4 @@ export class CreateMotoDto {
     @IsNumber({}, { message: 'Los km para el cambio de cadena deben ser un número' })
     @Min(0, { message: 'Los km para el cambio de cadena no pueden ser negativos' })
     readonly kmCadena?: number;
-
-    @IsOptional()
-    @IsNumber({}, { message: 'El año debe ser un número' })
-    @Min(1902, { message: 'La primera moto se invento en 1902' })
-    readonly anio?: number;
 }
